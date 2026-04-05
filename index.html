@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>胡旭 Xu Hu | Personal Homepage</title>
+  <meta name="description" content="Xu Hu (胡旭) — Ph.D., Dalian Maritime University. LEO Satellite Communications, Maritime Networks, Stochastic Geometry.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1c1c;
+      --ink-mid: #444;
+      --ink-light: #6b6b6b;
+      --ink-faint: #999;
+      --paper: #fff;
+      --paper-alt: #f8f7f5;
+      --accent: #1a5276;
+      --accent-warm: #c0392b;
+      --line: #e5e3df;
+      --highlight: #fef9e7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e0ddd8;
+        --ink-mid: #b5b2ac;
+        --ink-light: #8a8780;
+        --ink-faint: #666;
+        --paper: #141312;
+        --paper-alt: #1c1b19;
+        --accent: #7fb3d8;
+        --accent-warm: #e74c3c;
+        --line: #2a2927;
+        --highlight: #2a2820;
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* LANG TOGGLE */
+    .lang-switch {
+      position: fixed;
+      top: 0.8rem;
+      right: 1rem;
+      z-index: 200;
+      display: flex;
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 0.75rem;
+    }
+    .lang-switch button {
+      background: none;
+      border: none;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      color: var(--ink-faint);
+      font-family: inherit;
+      font-size: inherit;
+      transition: all 0.15s;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* HEADER */
+    header { padding: 2.5rem 0 1.5rem; }
+    .name-block { margin-bottom: 1rem; }
+    .name-block h1 {
+      font-family: 'EB Garamond', 'Noto Serif SC', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .name-block h1 .cn { color: var(--ink); }
+    .name-block h1 .en { color: var(--ink-light); font-weight: 400; font-size: 0.85em; margin-left: 0.3em; }
+    .affiliation {
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      margin-top: 0.3rem;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      margin-top: 0.5rem;
+    }
+    .contact a { color: var(--accent); text-decoration: none; }
+    .contact a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 0.5rem 0;
+      position: sticky;
+      top: 0;
+      background: var(--paper);
+      z-index: 100;
+    }
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.1rem 1.2rem;
+      list-style: none;
+      font-size: 0.78rem;
+    }
+    nav a {
+      color: var(--ink-faint);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      transition: color 0.15s;
+      letter-spacing: 0.01em;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-family: 'EB Garamond', 'Noto Serif SC', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    /* RESEARCH */
+    .research-desc {
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      line-height: 1.65;
+    }
+    .research-desc strong { color: var(--ink); font-weight: 500; }
+
+    /* EDUCATION */
+    .edu-table { width: 100%; font-size: 0.82rem; }
+    .edu-table tr { border-bottom: 1px solid var(--line); }
+    .edu-table tr:last-child { border-bottom: none; }
+    .edu-table td { padding: 0.5rem 0; vertical-align: top; }
+    .edu-table .period { color: var(--ink-faint); white-space: nowrap; width: 1%; padding-right: 1.2rem; font-size: 0.78rem; }
+    .edu-table .school { color: var(--ink); font-weight: 500; }
+    .edu-table .detail { color: var(--ink-light); font-size: 0.78rem; }
+
+    /* PUBLICATIONS */
+    .pub-list { counter-reset: pub; }
+    .pub-item {
+      padding: 0.55rem 0 0.55rem 1.8rem;
+      position: relative;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .pub-item::before {
+      counter-increment: pub;
+      content: "[" counter(pub) "]";
+      position: absolute;
+      left: 0;
+      color: var(--ink-faint);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .pub-item .title {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .pub-item .title a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pub-item .title a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .pub-item .authors { color: var(--ink-mid); font-size: 0.79rem; }
+    .pub-item .authors em { font-style: normal; font-weight: 600; color: var(--ink); }
+    .pub-item .venue { color: var(--ink-light); font-size: 0.78rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 0.05rem 0.35rem;
+      border-radius: 2px;
+      margin-left: 0.3rem;
+      vertical-align: middle;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .b-top { background: var(--accent); color: #fff; }
+    .b-review { background: var(--paper-alt); border: 1px solid var(--line); color: var(--ink-light); }
+    .b-award { background: #b7950b; color: #fff; }
+    .b-accepted { background: #1e8449; color: #fff; }
+    .b-highcite { background: var(--accent-warm); color: #fff; }
+    .pub-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 1rem 0 0.4rem;
+      color: var(--ink);
+    }
+    .pub-subtitle:first-child { margin-top: 0; }
+
+    /* PATENTS */
+    .compact-list {
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+    .compact-list li {
+      margin-bottom: 0.4rem;
+      color: var(--ink-mid);
+      list-style: none;
+    }
+    .compact-list .id { color: var(--ink-faint); font-size: 0.75rem; }
+
+    /* AWARDS */
+    .award-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.2rem 1.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+    .award-grid .yr { color: var(--ink-faint); font-size: 0.75rem; }
+
+    /* PROJECTS */
+    .proj-list { font-size: 0.82rem; }
+    .proj-item { margin-bottom: 0.7rem; line-height: 1.55; }
+    .proj-item .ptitle { color: var(--ink); font-weight: 500; }
+    .proj-item .pmeta { color: var(--ink-light); font-size: 0.78rem; }
+
+    /* SERVICE */
+    .svc-item { font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--ink-mid); line-height: 1.55; }
+    .svc-item strong { color: var(--ink); font-weight: 500; }
+
+    /* FOOTER */
+    footer {
+      padding: 1.5rem 0 2rem;
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    /* LANG VISIBILITY */
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+    nav[data-lang] { display: none; }
+    nav[data-lang].show { display: block; }
+    /* inline elements */
+    span[data-lang], div[data-lang], li[data-lang], tr[data-lang] { display: none; }
+    span[data-lang].show, div[data-lang].show, li[data-lang].show, tr[data-lang].show { display: revert; }
+    table[data-lang] { display: none; }
+    table[data-lang].show { display: table; }
+    ul[data-lang] { display: none; }
+    ul[data-lang].show { display: list-item; }
+
+    /* ANIMATION */
+    @media (prefers-reduced-motion: no-preference) {
+      section, header { animation: fadeIn 0.4s ease-out both; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (max-width: 500px) {
+      .award-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 0.1rem 0.8rem; }
+      .lang-switch { right: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lang-switch">
+  <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+  <button id="btn-en" onclick="setLang('en')">EN</button>
+</div>
+
+<div class="container">
+
+<!-- ==================== HEADER ==================== -->
+<header>
+  <div class="name-block">
+    <h1><span class="cn">胡旭</span><span class="en">Xu Hu</span></h1>
+  </div>
+  <div class="affiliation">
+    <span data-lang="zh" class="show">博士研究生 · 大连海事大学 信息与通信工程<br>数智交通安全与水运信息技术创新团队</span>
+    <span data-lang="en">Ph.D. Candidate, Information & Communication Engineering<br>Dalian Maritime University · Intelligent Transport Safety & Waterway IT Innovation Team</span>
+  </div>
+  <div class="contact">
+    <span>✉ <a href="mailto:huxuwork@163.com">huxuwork@163.com</a></span>
+    <span>
+      <span data-lang="zh" class="show">📍 大连海事大学 电航楼404-2</span>
+      <span data-lang="en">📍 Room 404-2, Dianhang Building, DMU, Dalian, China</span>
+    </span>
+    <span>
+      <span data-lang="zh" class="show">🏛 联合培养：东莞理工学院 (2024.10–2026.03)</span>
+      <span data-lang="en">🏛 Joint Ph.D.: Dongguan Univ. of Technology (2024.10–2026.03)</span>
+    </span>
+  </div>
+</header>
+
+<!-- ==================== NAV ==================== -->
+<nav data-lang="zh" class="show">
+  <ul>
+    <li><a href="#research">研究方向</a></li>
+    <li><a href="#education">教育背景</a></li>
+    <li><a href="#publications">科研成果</a></li>
+    <li><a href="#patents">发明专利</a></li>
+    <li><a href="#awards">获奖</a></li>
+    <li><a href="#projects">项目</a></li>
+    <li><a href="#service">学术服务</a></li>
+  </ul>
+</nav>
+<nav data-lang="en">
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#patents">Patents</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#service">Service</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== RESEARCH ==================== -->
+<section id="research">
+  <h2>
+    <span data-lang="zh" class="show">研究方向</span>
+    <span data-lang="en">Research Interests</span>
+  </h2>
+  <p class="research-desc">
+    <span data-lang="zh" class="show">
+      <strong>空天地海一体化通信网络</strong> ·
+      <strong>低轨卫星通信网络</strong> ·
+      <strong>海上通信网络</strong> ·
+      <strong>随机几何理论</strong> ·
+      <strong>网络性能分析与建模</strong>
+    </span>
+    <span data-lang="en">
+      <strong>Space-Air-Ground-Sea Integrated Communication Networks</strong> ·
+      <strong>LEO Satellite Communication Networks</strong> ·
+      <strong>Maritime Communication Networks</strong> ·
+      <strong>Stochastic Geometry Theory</strong> ·
+      <strong>Network Performance Analysis & Modeling</strong>
+    </span>
+  </p>
+</section>
+
+<!-- ==================== EDUCATION ==================== -->
+<section id="education">
+  <h2>
+    <span data-lang="zh" class="show">教育背景</span>
+    <span data-lang="en">Education</span>
+  </h2>
+  <table class="edu-table">
+    <tr>
+      <td class="period">2020.09 – 2026.06</td>
+      <td>
+        <div class="school">大连海事大学 / Dalian Maritime University</div>
+        <div class="detail">
+          <span data-lang="zh" class="show">工学博士 · 信息与通信工程 · 导师：Weihua Zhuang 院士、林彬 教授</span>
+          <span data-lang="en">Ph.D. in Information & Communication Engineering · Advisors: Prof. Weihua Zhuang & Prof. Bin Lin</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="period">2024.10 – 2026.03</td>
+      <td>
+        <div class="school">东莞理工学院 / Dongguan Univ. of Technology</div>
+        <div class="detail">
+          <span data-lang="zh" class="show">联合培养博士 · 战略科学家团队"泛在网络智能研究团队"</span>
+          <span data-lang="en">Joint Ph.D. · Strategic Scientist Team "Ubiquitous Network Intelligence"</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="period">2017.09 – 2020.06</td>
+      <td>
+        <div class="school">大连海事大学 / Dalian Maritime University</div>
+        <div class="detail">
+          <span data-lang="zh" class="show">工程硕士 · 电子与通信工程 · 导师：林彬 教授</span>
+          <span data-lang="en">M.Eng. in Electronics & Communication Engineering · Advisor: Prof. Bin Lin</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="period">2013.09 – 2017.06</td>
+      <td>
+        <div class="school">大连工业大学 / Dalian Polytechnic University</div>
+        <div class="detail">
+          <span data-lang="zh" class="show">工学学士 · 通信工程</span>
+          <span data-lang="en">B.Eng. in Communication Engineering</span>
+        </div>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- ==================== PUBLICATIONS ==================== -->
+<section id="publications">
+  <h2>
+    <span data-lang="zh" class="show">科研成果</span>
+    <span data-lang="en">Selected Publications</span>
+  </h2>
+
+  <!-- JOURNAL -->
+  <div class="pub-subtitle">
+    <span data-lang="zh" class="show">期刊论文</span>
+    <span data-lang="en">Journal Papers</span>
+  </div>
+  <div class="pub-list" data-lang="zh">
+    <div class="pub-item">
+      <div class="title">Performance Analysis of End-to-End LEO Satellite-Aided Shore-to-Ship Communications: A Stochastic Geometry Approach</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Xiao Lu, Ping Wang, Nan Cheng, Zhisheng Yin, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Wireless Commun., vol. 23, no. 9, pp. 11753–11769, 2024 <span class="badge b-top">中科院1区Top</span> <span class="badge b-top">IF: 10.7</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Stochastic Geometry Analysis and Optimization for Collaborative Communications with Multiple LEO Satellites</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Veh. Technol. <span class="badge b-review">Under Review</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Fine-Grained Stochastic Geometry Analysis and Optimization for LEO Satellite Communications</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Wireless Commun. <span class="badge b-review">Under Review</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">LEO Satellite and UAV-Assisted Maritime Internet of Things: Modeling and Performance Analysis for Data Acquisition</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu</div>
+      <div class="venue">Future Internet, vol. 18, 24, 2026 <span class="badge b-review">JCR Q2, Planned</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Collision Feedback Based Multiple Access Control Protocol for Very High Frequency Data Exchange System in E-Navigation</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">J. Navigation, vol. 74, no. 4, pp. 822–837, 2021 <span class="badge b-review">JCR Q2</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">基于VDES的空天地海通信网络架构与关键技术</div>
+      <div class="authors">胡旭, 林彬, 王珍</div>
+      <div class="venue">移动通信, vol. 43, no. 05, pp. 2–8, 2019 <span class="badge b-highcite">高PCSI · 高被引 · 高下载</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Resource Management and Trajectory Optimization for UAV-IRS Assisted Maritime Edge Computing Networks</div>
+      <div class="authors">Chaoyue Zhang, Bin Lin, <em>Xu Hu</em>, et al.</div>
+      <div class="venue">Tsinghua Sci. Technol., vol. 30, no. 4, pp. 1600–1616, 2025</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Throughput Optimization for Multi-UAV-Assisted Offshore Internet of Things: A Hypergraph Approach</div>
+      <div class="authors">Shuang Qi, Bin Lin, <em>Xu Hu</em>, et al.</div>
+      <div class="venue">Tsinghua Sci. Technol., vol. 30, no. 6, pp. 2452–2466, 2025</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Joint Computation Offloading and Resource Management for Cooperative Satellite-Aerial-Marine Internet of Things Networks</div>
+      <div class="authors">Shuang Qi, Bin Lin, Yiqin Deng, Hongyang Pan, <em>Xu Hu</em></div>
+      <div class="venue">IEEE Internet Things J., 2025</div>
+    </div>
+  </div>
+  <div class="pub-list" data-lang="en">
+    <div class="pub-item">
+      <div class="title">Performance Analysis of End-to-End LEO Satellite-Aided Shore-to-Ship Communications: A Stochastic Geometry Approach</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Xiao Lu, Ping Wang, Nan Cheng, Zhisheng Yin, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Wireless Commun., vol. 23, no. 9, pp. 11753–11769, 2024 <span class="badge b-top">CAS Top-1</span> <span class="badge b-top">IF: 10.7</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Stochastic Geometry Analysis and Optimization for Collaborative Communications with Multiple LEO Satellites</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Veh. Technol. <span class="badge b-review">Under Review</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Fine-Grained Stochastic Geometry Analysis and Optimization for LEO Satellite Communications</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu, Weihua Zhuang</div>
+      <div class="venue">IEEE Trans. Wireless Commun. <span class="badge b-review">Under Review</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">LEO Satellite and UAV-Assisted Maritime Internet of Things: Modeling and Performance Analysis for Data Acquisition</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, Xiao Lu</div>
+      <div class="venue">Future Internet, vol. 18, 24, 2026 <span class="badge b-review">JCR Q2, Planned</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Collision Feedback Based Multiple Access Control Protocol for Very High Frequency Data Exchange System in E-Navigation</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">J. Navigation, vol. 74, no. 4, pp. 822–837, 2021 <span class="badge b-review">JCR Q2</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Architecture and Key Technologies of Space-Air-Ground-Sea Communication Networks Based on VDES</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Zhen Wang</div>
+      <div class="venue">Mobile Communications, vol. 43, no. 05, pp. 2–8, 2019 <span class="badge b-highcite">Highly Cited</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Resource Management and Trajectory Optimization for UAV-IRS Assisted Maritime Edge Computing Networks</div>
+      <div class="authors">Chaoyue Zhang, Bin Lin, <em>Xu Hu</em>, et al.</div>
+      <div class="venue">Tsinghua Sci. Technol., vol. 30, no. 4, pp. 1600–1616, 2025</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Throughput Optimization for Multi-UAV-Assisted Offshore Internet of Things: A Hypergraph Approach</div>
+      <div class="authors">Shuang Qi, Bin Lin, <em>Xu Hu</em>, et al.</div>
+      <div class="venue">Tsinghua Sci. Technol., vol. 30, no. 6, pp. 2452–2466, 2025</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Joint Computation Offloading and Resource Management for Cooperative Satellite-Aerial-Marine Internet of Things Networks</div>
+      <div class="authors">Shuang Qi, Bin Lin, Yiqin Deng, Hongyang Pan, <em>Xu Hu</em></div>
+      <div class="venue">IEEE Internet Things J., 2025</div>
+    </div>
+  </div>
+
+  <!-- CONFERENCE -->
+  <div class="pub-subtitle">
+    <span data-lang="zh" class="show">会议论文</span>
+    <span data-lang="en">Conference Papers</span>
+  </div>
+  <div class="pub-list" data-lang="zh">
+    <div class="pub-item">
+      <div class="title">Modeling and Analysis of Collaborative Communications with Multiple LEO Satellites in Non-Terrestrial Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Ping Wang, Xiao Lu, Bin Lin</div>
+      <div class="venue">IEEE ICC 2026, Glasgow, UK, May 2026 <span class="badge b-accepted">Accepted</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Modeling and Coverage Analysis of Stereoscopic Marine Monitoring Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Shuang Qi, Xingao Mei</div>
+      <div class="venue">IEEE ICCT 2025, Shenyang, China, Oct. 2025 <span class="badge b-award">最佳学生论文</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Modeling and Analysis of End-to-End LEO Satellite-Aided Shore-to-Ship Communications</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">IEEE/CIC ICCC 2023, Dalian, China, Aug. 2023</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Stochastic Geometry Based Modeling and Performance Analysis of Buoy-Assisted Offshore Internet of Things</div>
+      <div class="authors"><em>Xu Hu</em>, Yi Wang, Bin Lin, Haichao Wei</div>
+      <div class="venue">IEEE iThings 2023, Hainan, China, Dec. 2023</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Novel MAC Protocol for VDES in Space-Air-Ground-Sea Integrated Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">SAGC 2020, Beijing, China, 2020</div>
+    </div>
+  </div>
+  <div class="pub-list" data-lang="en">
+    <div class="pub-item">
+      <div class="title">Modeling and Analysis of Collaborative Communications with Multiple LEO Satellites in Non-Terrestrial Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Ping Wang, Xiao Lu, Bin Lin</div>
+      <div class="venue">IEEE ICC 2026, Glasgow, UK, May 2026 <span class="badge b-accepted">Accepted</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Modeling and Coverage Analysis of Stereoscopic Marine Monitoring Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Shuang Qi, Xingao Mei</div>
+      <div class="venue">IEEE ICCT 2025, Shenyang, China, Oct. 2025 <span class="badge b-award">Best Student Paper</span></div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Modeling and Analysis of End-to-End LEO Satellite-Aided Shore-to-Ship Communications</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">IEEE/CIC ICCC 2023, Dalian, China, Aug. 2023</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">Stochastic Geometry Based Modeling and Performance Analysis of Buoy-Assisted Offshore Internet of Things</div>
+      <div class="authors"><em>Xu Hu</em>, Yi Wang, Bin Lin, Haichao Wei</div>
+      <div class="venue">IEEE iThings 2023, Hainan, China, Dec. 2023</div>
+    </div>
+    <div class="pub-item">
+      <div class="title">A Novel MAC Protocol for VDES in Space-Air-Ground-Sea Integrated Networks</div>
+      <div class="authors"><em>Xu Hu</em>, Bin Lin, Ping Wang, et al.</div>
+      <div class="venue">SAGC 2020, Beijing, China, 2020</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PATENTS ==================== -->
+<section id="patents">
+  <h2>
+    <span data-lang="zh" class="show">发明专利</span>
+    <span data-lang="en">Patents</span>
+  </h2>
+  <ul class="compact-list">
+    <li>
+      <span data-lang="zh" class="show">基于低轨卫星星座的端到端通信性能解析模型建立方法</span>
+      <span data-lang="en">End-to-End Communication Performance Analytical Model for LEO Satellite Constellations</span>
+      <span class="id">ZL2023104885111 · 2023.12</span>
+    </li>
+    <li>
+      <span data-lang="zh" class="show">一种面向多低轨卫星通信的最优协作卫星数量确定方法</span>
+      <span data-lang="en">Optimal Collaborative Satellite Number Determination for Multi-LEO Satellite Communications</span>
+      <span class="id">ZL2025103837340 · 2025.10</span>
+    </li>
+    <li>
+      <span data-lang="zh" class="show">一种基于冲突反馈的船载 VDES 接入协议实现方法</span>
+      <span data-lang="en">Collision-Feedback Based Shipborne VDES Access Protocol</span>
+      <span class="id">ZL202010490681X · 2022.11</span>
+    </li>
+  </ul>
+</section>
+
+<!-- ==================== AWARDS ==================== -->
+<section id="awards">
+  <h2>
+    <span data-lang="zh" class="show">获奖情况</span>
+    <span data-lang="en">Honors & Awards</span>
+  </h2>
+  <div class="award-grid">
+    <div>
+      <span data-lang="zh" class="show">IEEE ICCT 2025 最佳学生论文奖</span>
+      <span data-lang="en">IEEE ICCT 2025 Best Student Paper Award</span>
+      <span class="yr">2025</span>
+    </div>
+    <div>CSPS 2020 Best Paper Award <span class="yr">2020</span></div>
+    <div>
+      <span data-lang="zh" class="show">ICCC 2023 杰出志愿者</span>
+      <span data-lang="en">ICCC 2023 Outstanding Volunteer</span>
+      <span class="yr">2023</span>
+    </div>
+    <div>
+      <span data-lang="zh" class="show">中国航海学会 2019 优秀论文</span>
+      <span data-lang="en">CIN 2019 Outstanding Paper</span>
+      <span class="yr">2019</span>
+    </div>
+    <div>
+      <span data-lang="zh" class="show">上海市"智能计算与智能电网"优秀论文</span>
+      <span data-lang="en">Shanghai "Intelligent Computing & Smart Grid" Outstanding Paper</span>
+      <span class="yr">2019</span>
+    </div>
+    <div>ETRI Journal Reviewer Certification</div>
+  </div>
+</section>
+
+<!-- ==================== PROJECTS ==================== -->
+<section id="projects">
+  <h2>
+    <span data-lang="zh" class="show">项目经历</span>
+    <span data-lang="en">Research Projects</span>
+  </h2>
+  <div class="proj-list">
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">近海数字低空智联网关键技术研究</span>
+        <span data-lang="en">Key Technologies for Offshore Digital Low-Altitude Intelligent Networks</span>
+      </div>
+      <div class="pmeta">
+        <span data-lang="zh" class="show">大连市领军人才团队项目 · 负责人：林彬 · 2026.01–至今</span>
+        <span data-lang="en">Dalian Leading Talent Team Project · PI: Bin Lin · 2026.01–present</span>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">面向海事服务保障的通算融合网络资源部署与调度关键技术研究</span>
+        <span data-lang="en">Resource Deployment & Scheduling for Communication-Computing Convergence in Maritime Networks</span>
+      </div>
+      <div class="pmeta">NSFC (62371085) · PI: Bin Lin · 2024.01–present</div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">海洋航行器自主航行关键技术研究（课题四：海上智能通信与组网技术）</span>
+        <span data-lang="en">Autonomous Navigation for Marine Vehicles (Sub-project IV: Maritime Intelligent Communication & Networking)</span>
+      </div>
+      <div class="pmeta">
+        <span data-lang="zh" class="show">国家自然科学基金重点项目 (51939001) · 项目负责人：李铁山 · 课题负责人：林彬 · 2020.01–2023.12</span>
+        <span data-lang="en">NSFC Key Project (51939001) · PI: Tieshan Li / Sub-PI: Bin Lin · 2020.01–2023.12</span>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">面向E航海的无人船近海边缘计算网络关键理论与技术</span>
+        <span data-lang="en">Edge Computing Networks for Unmanned Ships in E-Navigation</span>
+      </div>
+      <div class="pmeta">NSFC (61971083) · PI: Bin Lin · 2020.01–2023.12</div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">近海海域立体边缘计算网络关键技术研究</span>
+        <span data-lang="en">Stereoscopic Edge Computing Networks for Offshore Areas</span>
+      </div>
+      <div class="pmeta">MOST (2019YFE0111600) · PI: Bin Lin · 2020.12–2023.11</div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">海域立体智能通信与信息网络</span>
+        <span data-lang="en">Stereoscopic Intelligent Communication & Information Networks for Maritime Areas</span>
+      </div>
+      <div class="pmeta">
+        <span data-lang="zh" class="show">辽宁省"兴辽英才计划" (XLYC2002078) · 负责人：林彬 · 2021.01–2023.12</span>
+        <span data-lang="en">Liaoning "Xingliao Talent" Program (XLYC2002078) · PI: Bin Lin · 2021.01–2023.12</span>
+      </div>
+    </div>
+    <div class="proj-item">
+      <div class="ptitle">
+        <span data-lang="zh" class="show">海上自主无人船舶智能网络关键技术、设备与平台研究</span>
+        <span data-lang="en">Intelligent Networks for Autonomous Unmanned Maritime Vessels</span>
+      </div>
+      <div class="pmeta">
+        <span data-lang="zh" class="show">大连市科技创新基金 (2019J11CY015) · 负责人：林彬 · 2019.01–2021.12</span>
+        <span data-lang="en">Dalian S&T Innovation Fund (2019J11CY015) · PI: Bin Lin · 2019.01–2021.12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICE ==================== -->
+<section id="service">
+  <h2>
+    <span data-lang="zh" class="show">学术服务</span>
+    <span data-lang="en">Academic Service</span>
+  </h2>
+  <div class="svc-item">
+    <strong>
+      <span data-lang="zh" class="show">期刊审稿</span>
+      <span data-lang="en">Reviewer</span>
+    </strong>：
+    IEEE TWC, IEEE TCOM, IEEE ITST, IEEE IoTJ, IEEE OJVT, IET Commun., ETRI J., IEEE JSTSP; VTC Fall 2020/21/25, IWCMC, ICCC 2024
+  </div>
+  <div class="svc-item">
+    <strong>
+      <span data-lang="zh" class="show">会议组织</span>
+      <span data-lang="en">Organization</span>
+    </strong>：
+    <span data-lang="zh" class="show">ICCC 2023 志愿者宣传组组长；ICCC 2024 Workshop 会议组织与主持；2019/2020 空天地海通信技术报告会志愿者组长</span>
+    <span data-lang="en">ICCC 2023 Volunteer (Head of Publicity); ICCC 2024 Workshop Chair; 2019/2020 SAGC Workshop Volunteer Lead</span>
+  </div>
+  <div class="svc-item">
+    <strong>
+      <span data-lang="zh" class="show">参与撰写专著</span>
+      <span data-lang="en">Books</span>
+    </strong>：
+    <span data-lang="zh" class="show">《Next Generation Marine Wireless Communication Networks》(Springer, 2022)；《海洋通信网络：协议、算法和架构》(人民邮电, 2022)；《海上应急通信》(大连海事大学, 2021)</span>
+    <span data-lang="en"><em>Next Generation Marine Wireless Communication Networks</em> (Springer, 2022); <em>Maritime Communication Networks</em> (People's Posts & Telecom, 2022); <em>Maritime Emergency Communications</em> (DMU Press, 2021)</span>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 胡旭 Xu Hu</p>
+</footer>
+
+</div>
+
+<script>
+function setLang(lang) {
+  // toggle button active state
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+  // show/hide lang elements
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('show', el.getAttribute('data-lang') === lang);
+  });
+
+  // re-observe nav for active highlighting
+  document.querySelectorAll('section').forEach(s => navObs.observe(s));
+  // remember preference
+  localStorage.setItem('lang', lang);
+}
+
+// sticky nav highlight
+const navLinks = document.querySelectorAll('nav a');
+const navObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const activeZh = document.querySelector(`nav[data-lang="zh"].show a[href="#${e.target.id}"]`);
+      const activeEn = document.querySelector(`nav[data-lang="en"].show a[href="#${e.target.id}"]`);
+      if (activeZh) activeZh.classList.add('active');
+      if (activeEn) activeEn.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+document.querySelectorAll('section').forEach(s => navObs.observe(s));
+
+// restore saved language
+const saved = localStorage.getItem('lang');
+if (saved) setLang(saved);
+</script>
+</body>
+</html>
