@@ -36,7 +36,7 @@
       }
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { font-size: 15px; scroll-behavior: smooth; }
+    html { font-size: 17px; scroll-behavior: smooth; }
     body {
       font-family: 'Inter', 'Noto Serif SC', -apple-system, sans-serif;
       color: var(--ink);
@@ -57,7 +57,7 @@
       border: 1px solid var(--line);
       border-radius: 4px;
       overflow: hidden;
-      font-size: 0.75rem;
+      font-size: 0.85rem;
     }
     .lang-switch button {
       background: none;
@@ -79,7 +79,7 @@
     .name-block { margin-bottom: 1rem; }
     .name-block h1 {
       font-family: 'EB Garamond', 'Noto Serif SC', serif;
-      font-size: 1.8rem;
+      font-size: 2.1rem;
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -0.02em;
@@ -87,7 +87,7 @@
     .name-block h1 .cn { color: var(--ink); }
     .name-block h1 .en { color: var(--ink-light); font-weight: 400; font-size: 0.85em; margin-left: 0.3em; }
     .affiliation {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--ink-mid);
       line-height: 1.6;
       margin-top: 0.3rem;
@@ -96,7 +96,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.2rem 1.5rem;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       color: var(--ink-light);
       margin-top: 0.5rem;
     }
@@ -118,10 +118,7 @@
       flex-wrap: wrap;
       gap: 0.1rem 1.2rem;
       list-style: none;
-      font-size: 0.78rem;
-    }
-    nav a {
-      color: var(--ink-faint);
+      font-size: 0.88rem;
       text-decoration: none;
       padding: 0.25rem 0;
       transition: color 0.15s;
@@ -134,7 +131,7 @@
     section:last-of-type { border-bottom: none; }
     h2 {
       font-family: 'EB Garamond', 'Noto Serif SC', serif;
-      font-size: 1.1rem;
+      font-size: 1.25rem;
       font-weight: 600;
       margin-bottom: 0.9rem;
       letter-spacing: 0.02em;
@@ -144,27 +141,27 @@
 
     /* RESEARCH */
     .research-desc {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       color: var(--ink-mid);
       line-height: 1.65;
     }
     .research-desc strong { color: var(--ink); font-weight: 500; }
 
     /* EDUCATION */
-    .edu-table { width: 100%; font-size: 0.82rem; }
+    .edu-table { width: 100%; font-size: 0.92rem; }
     .edu-table tr { border-bottom: 1px solid var(--line); }
     .edu-table tr:last-child { border-bottom: none; }
     .edu-table td { padding: 0.5rem 0; vertical-align: top; }
-    .edu-table .period { color: var(--ink-faint); white-space: nowrap; width: 1%; padding-right: 1.2rem; font-size: 0.78rem; }
+    .edu-table .period { color: var(--ink-faint); white-space: nowrap; width: 1%; padding-right: 1.2rem; font-size: 0.88rem; }
     .edu-table .school { color: var(--ink); font-weight: 500; }
-    .edu-table .detail { color: var(--ink-light); font-size: 0.78rem; }
+    .edu-table .detail { color: var(--ink-light); font-size: 0.88rem; }
 
     /* PUBLICATIONS */
     .pub-list { counter-reset: pub; }
     .pub-item {
       padding: 0.55rem 0 0.55rem 1.8rem;
       position: relative;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       line-height: 1.55;
     }
     .pub-item::before {
@@ -173,7 +170,7 @@
       position: absolute;
       left: 0;
       color: var(--ink-faint);
-      font-size: 0.78rem;
+      font-size: 0.88rem;
       font-variant-numeric: tabular-nums;
     }
     .pub-item .title {
@@ -187,12 +184,12 @@
       transition: border-color 0.2s, color 0.2s;
     }
     .pub-item .title a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .pub-item .authors { color: var(--ink-mid); font-size: 0.79rem; }
+    .pub-item .authors { color: var(--ink-mid); font-size: 0.89rem; }
     .pub-item .authors em { font-style: normal; font-weight: 600; color: var(--ink); }
-    .pub-item .venue { color: var(--ink-light); font-size: 0.78rem; }
+    .pub-item .venue { color: var(--ink-light); font-size: 0.88rem; }
     .badge {
       display: inline-block;
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       padding: 0.05rem 0.35rem;
       border-radius: 2px;
       margin-left: 0.3rem;
@@ -207,7 +204,7 @@
     .b-highcite { background: var(--accent-warm); color: #fff; }
     .pub-subtitle {
       font-family: 'EB Garamond', serif;
-      font-size: 0.9rem;
+      font-size: 1rem;
       font-weight: 600;
       margin: 1rem 0 0.4rem;
       color: var(--ink);
@@ -216,7 +213,7 @@
 
     /* PATENTS */
     .compact-list {
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       line-height: 1.6;
     }
     .compact-list li {
@@ -224,7 +221,7 @@
       color: var(--ink-mid);
       list-style: none;
     }
-    .compact-list .id { color: var(--ink-faint); font-size: 0.75rem; }
+    .compact-list .id { color: var(--ink-faint); font-size: 0.85rem; }
 
     /* AWARDS */
     .award-grid {
@@ -235,22 +232,22 @@
       color: var(--ink-mid);
       line-height: 1.6;
     }
-    .award-grid .yr { color: var(--ink-faint); font-size: 0.75rem; }
+    .award-grid .yr { color: var(--ink-faint); font-size: 0.85rem; }
 
     /* PROJECTS */
-    .proj-list { font-size: 0.82rem; }
+    .proj-list { font-size: 0.92rem; }
     .proj-item { margin-bottom: 0.7rem; line-height: 1.55; }
     .proj-item .ptitle { color: var(--ink); font-weight: 500; }
-    .proj-item .pmeta { color: var(--ink-light); font-size: 0.78rem; }
+    .proj-item .pmeta { color: var(--ink-light); font-size: 0.88rem; }
 
     /* SERVICE */
-    .svc-item { font-size: 0.82rem; margin-bottom: 0.4rem; color: var(--ink-mid); line-height: 1.55; }
+    .svc-item { font-size: 0.92rem; margin-bottom: 0.4rem; color: var(--ink-mid); line-height: 1.55; }
     .svc-item strong { color: var(--ink); font-weight: 500; }
 
     /* FOOTER */
     footer {
       padding: 1.5rem 0 2rem;
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       color: var(--ink-faint);
       text-align: center;
     }
