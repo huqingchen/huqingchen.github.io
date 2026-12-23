@@ -43,66 +43,19 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 3rem;
-      align-items: start;
-    }
-    .main-col { min-width: 0; padding-top: 2.2rem; }
+    .container { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* SIDEBAR */
-    .sidebar {
-      position: sticky;
-      top: 2.2rem;
-      padding: 2.4rem 0 1.5rem;
-    }
+    /* HEADER LAYOUT */
+    .header-flex { display: flex; align-items: flex-start; gap: 1.5rem; }
     .avatar {
-      width: 190px;
-      height: 190px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
-      display: block;
-      margin: 0 auto 1.3rem;
       border: 1px solid var(--line);
+      flex: 0 0 auto;
       object-fit: cover;
     }
-    .side-name {
-      font-family: 'EB Garamond', 'Noto Serif SC', serif;
-      font-size: 1.7rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      text-align: center;
-    }
-    .side-handle {
-      text-align: center;
-      font-size: 0.98rem;
-      color: var(--ink-faint);
-      margin-top: 0.15rem;
-    }
-    .side-degree {
-      text-align: center;
-      font-size: 0.95rem;
-      margin-top: 0.85rem;
-    }
-    .profile-info {
-      list-style: none;
-      margin-top: 1.4rem;
-      padding-top: 1.4rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .profile-info li { display: flex; align-items: flex-start; gap: 0.55rem; word-break: break-word; }
-    .profile-info .ico { flex: 0 0 1.1rem; text-align: center; color: var(--ink-faint); font-style: normal; }
-    .profile-info a { color: var(--accent); text-decoration: none; }
-    .profile-info a:hover { text-decoration: underline; }
+    .header-text { min-width: 0; flex: 1; }
 
     /* LANG TOGGLE */
     .lang-switch {
@@ -156,8 +109,8 @@
     }
     .contact {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.2rem 1.5rem;
+      flex-direction: column;
+      gap: 0.15rem;
       font-size: 0.92rem;
       color: var(--ink-light);
       margin-top: 0.5rem;
@@ -401,16 +354,12 @@
       @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     }
 
-    @media (max-width: 860px) {
-      .container { grid-template-columns: 1fr; gap: 0.5rem; padding: 0 1.5rem; }
-      .sidebar { position: static; padding: 2rem 0 0.5rem; }
-      .profile-info { max-width: 340px; margin-left: auto; margin-right: auto; }
-      .main-col { padding-top: 0; }
-    }
     @media (max-width: 500px) {
       .award-grid { grid-template-columns: 1fr; }
       nav ul { gap: 0.1rem 0.8rem; }
       .lang-switch { right: 0.5rem; }
+      .header-flex { gap: 1rem; }
+      .avatar { width: 96px; height: 96px; }
     }
   </style>
 <style id="__dm_no_drag_style__">* { -webkit-user-drag: none !important; }</style><style id="__dm_bindable_badge_style__">[data-sp-bindable="database"]{outline:1px dashed #0088ff;outline-offset:2px;border-radius:4px;}[data-sp-bindable="database"] *{pointer-events:none !important;transition:none !important;animation:none !important;}[data-sp-bindable="database"]{transition:none !important;animation:none !important;}</style></head>
@@ -423,25 +372,23 @@
 
 <div class="container" data-page-node-id="Dfgewy9Gjno1RVKbQgrPFV">
 
-<!-- ==================== SIDEBAR ==================== -->
-<aside class="sidebar">
-  <img src="photo.png" alt="Xu Hu" class="avatar">
-  <h1 class="side-name">Xu Hu</h1>
-  <div class="side-handle">huqingchen · he/him</div>
-  <div class="side-degree">
-    <span data-lang="zh" class="show">博士</span>
-    <span data-lang="en" class="">Ph.D.</span>
+<!-- ==================== HEADER ==================== -->
+<header data-page-node-id="PsOeOvDFBb0xeA6Ya3khy8" style="margin: 0px; padding: 2.5rem 0px 1.5rem; box-sizing: border-box; animation: 0.4s ease-out 0s 1 normal both running fadeIn;">
+  <div class="header-flex">
+    <img src="photo.png" alt="Xu Hu" class="avatar">
+    <div class="header-text">
+      <div class="name-block" data-page-node-id="2TTnJSqcixOTWwymsUxCHU" style="margin: 0px; padding: 0px; box-sizing: border-box;">
+        <h1 data-page-node-id="Ki00Kndx0noVYXs56aYApU" style="margin: 0px; padding: 0px; box-sizing: border-box; font-family: &quot;EB Garamond&quot;, &quot;Noto Serif SC&quot;, serif; font-size: 1.8rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;"><span class="cn" data-page-node-id="I4HnGPWvxekvbnMhWh9lvV" style="margin: 0px; padding: 0px; box-sizing: border-box; color: rgb(0, 0, 0);">胡旭</span></h1>
+      </div>
+      <div class="contact" data-page-node-id="2EW5sHFAGRwxnM3idkEYNP" style="margin: 0.5rem 0px 0px; padding: 0px; box-sizing: border-box; font-size: 0.92rem; color: rgb(38, 38, 38);">
+        <span>✉ <a href="mailto:huxuresearch@126.com" style="color: rgb(26, 82, 118); text-decoration: none;">huxuresearch@126.com</a></span>
+        <span>ID <a href="https://orcid.org/0000-0002-6453-367X" target="_blank" rel="noopener noreferrer" style="color: rgb(26, 82, 118); text-decoration: none;">ORCID · 0000-0002-6453-367X</a></span>
+        <span>🔗 <a href="https://scholar.google.com/citations?user=AhosiOsAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" style="color: rgb(26, 82, 118); text-decoration: none;">Google Scholar</a></span>
+        <span>🔗 <a href="https://www.researchgate.net/profile/Xu-Hu-19?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" style="color: rgb(26, 82, 118); text-decoration: none;">ResearchGate</a></span>
+      </div>
+    </div>
   </div>
-  <ul class="profile-info">
-    <li><i class="ico">📍</i><span data-lang="zh" class="show">中国大连</span><span data-lang="en" class="">Dalian, China</span></li>
-    <li><i class="ico">✉</i><a href="mailto:huxuresearch@126.com">huxuresearch@126.com</a></li>
-    <li><i class="ico">ID</i><a href="https://orcid.org/0000-0002-6453-367X" target="_blank" rel="noopener noreferrer">ORCID · 0000-0002-6453-367X</a></li>
-    <li><i class="ico">🔗</i><a href="https://scholar.google.com/citations?user=AhosiOsAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-    <li><i class="ico">🔗</i><a href="https://www.researchgate.net/profile/Xu-Hu-19?ev=hdr_xprf" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
-  </ul>
-</aside>
-
-<main class="main-col">
+</header>
 
 <!-- ==================== NAV ==================== -->
 <nav data-lang="zh" class="show" data-page-node-id="hs5eKPgZ7261iRiKhkJ79a" style="margin: 0px; padding: 0.5rem 0px; box-sizing: border-box; border-top: 1px solid rgb(229, 227, 223); border-bottom: 1px solid rgb(229, 227, 223); position: sticky; top: 0px; background: rgb(255, 255, 255); z-index: 100">
@@ -895,8 +842,6 @@
 <footer data-page-node-id="fAwJbqaoybfsKHCQDC0DW0" style="margin: 0px; padding: 1.5rem 0px 2rem; box-sizing: border-box; font-size: 0.92rem; color: rgb(61, 61, 61); text-align: center;">
   <p data-page-node-id="sYlTKLZIuA9oPFJjhKVW42" style="margin: 0px; padding: 0px; box-sizing: border-box;">© 2026 胡旭 Xu Hu</p>
 </footer>
-
-</main>
 
 </div>
 
